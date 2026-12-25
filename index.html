@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mythoria: jogue no navegador</title>
+<meta name="description" content="Mythoria, RPG de ação isométrico. Jogue direto no navegador, sem instalar.">
+<meta name="theme-color" content="#1d140e">
+<link rel="icon" href="icone.png">
+<style>
+@font-face { font-family: Marcellus; src: url(Marcellus-Regular.ttf); font-display: swap; }
+@font-face { font-family: Alegreya; src: url(Alegreya.ttf); font-weight: 400 900; font-display: swap; }
+:root { --noite: #1d140e; --madeira: #4a3120; --perg: #ecdcb4; --tinta: #2e2014; --linha: #b79a62; --ouro: #e8bd55; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--noite); color: var(--perg); font: 500 1.125rem/1.5 Alegreya, Georgia, serif; }
+h1, h2 { font-family: Marcellus, Georgia, serif; font-weight: 400; margin: 0; text-wrap: balance; }
+
+.capa {
+  min-height: 88svh; display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 2rem clamp(1.25rem, 6vw, 6rem) clamp(2rem, 7vh, 5rem);
+  background: linear-gradient(to top, #1d140e 4%, #1d140ecc 32%, #1d140e22 75%), url(capa.jpg) center / cover;
+}
+h1 { font-size: clamp(3.25rem, 11vw, 7.5rem); line-height: 1; color: var(--ouro); text-shadow: 0 3px 0 #0b0810; }
+.capa p { margin: .75rem 0 1.75rem; max-width: 34rem; font-size: 1.25rem; text-shadow: 0 1px 3px #0b0810; }
+button { font: 400 1.25rem/1 Marcellus, Georgia, serif; cursor: pointer; border-radius: 4px; }
+#jogar { align-self: flex-start; min-height: 56px; padding: 0 2.5rem; color: var(--tinta); background: var(--ouro); border: 2px solid var(--tinta); outline: 2px solid var(--ouro); }
+#jogar:hover { background: #f5d27a; }
+#jogar:focus-visible { outline: 4px solid var(--perg); }
+.capa small { display: block; margin-top: 1rem; font-size: 1rem; color: #d9c596; }
+#toque { padding: .75rem 1rem; margin: 0 0 1.25rem; background: var(--madeira); border: 1px solid var(--linha); border-radius: 4px; font-size: 1.0625rem; }
+
+main { padding: clamp(2rem, 6vw, 4rem) clamp(1.25rem, 6vw, 6rem); display: grid; gap: 3rem clamp(2rem, 6vw, 5rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); background: var(--perg); color: var(--tinta); }
+h2 { font-size: 1.75rem; margin-bottom: 1rem; }
+dl { margin: 0; }
+dl div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .5rem 0; border-top: 1px solid var(--linha); }
+dt { font-weight: 800; }
+dd { margin: 0; }
+main p { margin: 0 0 1rem; max-width: 60ch; }
+footer { padding: 1.5rem clamp(1.25rem, 6vw, 6rem); font-size: 1rem; color: #d9c596; }
+footer a { color: var(--ouro); }
+
+#palco { position: fixed; inset: 0; background: #0b0810; z-index: 10; }
+#canvas { display: block; touch-action: none; }
+#canvas:focus { outline: none; }
+#carga { position: absolute; inset: 0; background: var(--noite); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.25rem; padding: 1.5rem; text-align: center; }
+#carga p { margin: 0; max-width: 32rem; }
+#carga strong { font: 400 2.5rem Marcellus, Georgia, serif; color: var(--ouro); }
+progress { appearance: none; width: min(24rem, 80vw); height: 14px; border: 2px solid var(--linha); background: #0b0810; }
+progress::-webkit-progress-bar { background: #0b0810; }
+progress::-webkit-progress-value { background: var(--ouro); }
+progress::-moz-progress-bar { background: var(--ouro); }
+#voltar { min-height: 48px; padding: 0 1.5rem; color: var(--perg); background: var(--madeira); border: 2px solid var(--linha); }
+</style>
+</head>
+<body>
+<div id="pagina">
+  <header class="capa">
+    <h1>Mythoria</h1>
+    <p>RPG de ação isométrico. Monte seu herói, reúna o grupo e atravesse o continente de Eryndor.</p>
+    <p id="toque" hidden>O jogo usa teclado e mouse. Abra esta página em um computador para jogar.</p>
+    <button id="jogar" type="button">Jogar agora</button>
+    <small>Não precisa instalar. O primeiro carregamento baixa cerca de <span id="tamanho">40</span> MB.</small>
+  </header>
+  <main>
+    <section>
+      <h2>Controles</h2>
+      <dl>
+        <div><dt>W A S D</dt><dd>Andar</dd></div>
+        <div><dt>Mouse</dt><dd>Mirar</dd></div>
+        <div><dt>Botão esquerdo</dt><dd>Atacar</dd></div>
+        <div><dt>Botão direito</dt><dd>Defender</dd></div>
+        <div><dt>Shift</dt><dd>Correr</dd></div>
+        <div><dt>Espaço</dt><dd>Esquivar</dd></div>
+        <div><dt>1 a 4</dt><dd>Habilidades</dd></div>
+        <div><dt>Q, Z</dt><dd>Poção de cura, poção de vigor</dd></div>
+        <div><dt>E</dt><dd>Falar e interagir</dd></div>
+        <div><dt>Tab</dt><dd>Trocar de herói</dd></div>
+        <div><dt>I, K, J, M, G</dt><dd>Mochila, habilidades, missões, mapa, grupo</dd></div>
+        <div><dt>F5</dt><dd>Salvar</dd></div>
+        <div><dt>Esc</dt><dd>Pausa</dd></div>
+      </dl>
+    </section>
+    <section>
+      <h2>Por onde começar</h2>
+      <p>Entre pelo portão da cidade e fale com Tito.</p>
+      <p>Bichos e slimes só atacam se você mexer com eles. Os acampamentos atacam.</p>
+      <p>Se inimigos entrarem na cidade, a guarda luta ao seu lado.</p>
+      <h2 style="margin-top:2rem">Seu progresso</h2>
+      <p>O jogo salva neste navegador, neste computador. Limpar os dados do site apaga os registros, e uma janela anônima não os guarda.</p>
+    </section>
+  </main>
+  <footer>Feito com <a href="https://godotengine.org/license/">Godot Engine</a> (licença MIT). Fontes Alegreya e Marcellus sob a <a href="licenca-fontes.txt">licença OFL</a>.</footer>
+</div>
+
+<div id="palco" hidden>
+  <canvas id="canvas" tabindex="0">Seu navegador não consegue mostrar o jogo.</canvas>
+  <div id="carga" role="status">
+    <strong>Mythoria</strong>
+    <progress id="barra" max="100" value="0" aria-label="Carregamento do jogo"></progress>
+    <p id="aviso">Baixando o jogo</p>
+    <button id="voltar" type="button" hidden>Voltar e tentar de novo</button>
+  </div>
+</div>
+
+<script src="godot.js"></script>
+<script>
+// Os arquivos grandes ficam divididos/comprimidos por causa do limite de tamanho do envio ao GitHub.
+const PARTES = [
+  { url: 'godot.wasm.gz', bytes: 9564619 },
+  { url: 'mythoria.pck.1', bytes: 9300000 },
+  { url: 'mythoria.pck.2', bytes: 9300000 },
+  { url: 'mythoria.pck.3', bytes: 9142516 },
+];
+const TOTAL = PARTES.reduce((s, p) => s + p.bytes, 0);
+const $ = (id) => document.getElementById(id);
+$('tamanho').textContent = Math.round(TOTAL / 1e6);
+$('toque').hidden = !matchMedia('(hover: none) and (pointer: coarse)').matches;
+
+let baixado = 0;
+async function baixar({ url }) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`Não foi possível baixar ${url} (erro ${r.status}).`);
+  const leitor = r.body.getReader(), pedacos = [];
+  for (;;) {
+    const { done, value } = await leitor.read();
+    if (done) break;
+    pedacos.push(value);
+    baixado += value.length;
+    const pct = Math.min(100, Math.round(baixado / TOTAL * 100));
+    $('barra').value = pct;
+    $('aviso').textContent = pct < 100 ? `Baixando o jogo: ${pct}%` : 'Abrindo o jogo';
+  }
+  return new Blob(pedacos);
+}
+
+function falhou(e) {
+  console.error(e);
+  $('carga').hidden = false;
+  $('barra').hidden = true;
+  $('aviso').textContent = `O jogo não abriu. ${e && e.message ? e.message : e}`;
+  $('voltar').hidden = false;
+}
+$('voltar').onclick = () => location.reload();
+
+async function jogar() {
+  $('pagina').hidden = true;
+  $('palco').hidden = false;
+  try {
+    const falta = Engine.getMissingFeatures({ threads: false });
+    if (falta.length) throw new Error('Falta suporte no navegador: ' + falta.join(', '));
+    if (!('DecompressionStream' in window)) throw new Error('Atualize seu navegador para jogar.');
+
+    const [wasm, ...pck] = await Promise.all(PARTES.map(baixar));
+    // O motor pede "godot.wasm" e "mythoria.pck"; entregamos o que já foi baixado e remontado.
+    const prontos = {
+      'godot.wasm': () => new Response(wasm.stream().pipeThrough(new DecompressionStream('gzip')), { headers: { 'Content-Type': 'application/wasm' } }),
+      'mythoria.pck': () => new Response(new Blob(pck)),
+    };
+    const original = window.fetch.bind(window);
+    window.fetch = (alvo, op) => {
+      const nome = new URL(alvo.url || alvo, location.href).pathname.split('/').pop();
+      return prontos[nome] ? Promise.resolve(prontos[nome]()) : original(alvo, op);
+    };
+
+    const motor = new Engine({
+      args: [], canvas: $('canvas'), canvasResizePolicy: 2, executable: 'godot', mainPack: 'mythoria.pck',
+      experimentalVK: false, focusCanvas: true, gdextensionLibs: [], fileSizes: {},
+      onExit: () => location.reload(),   // "Sair" no menu do jogo volta para esta página
+    });
+    await motor.startGame();
+    $('carga').hidden = true;
+    $('canvas').focus();
+  } catch (e) { falhou(e); }
+}
+$('jogar').onclick = jogar;
+</script>
+</body>
+</html>
