@@ -19,7 +19,7 @@ h1, h2 { font-family: Marcellus, Georgia, serif; font-weight: 400; margin: 0; te
 .capa {
   min-height: 88svh; display: flex; flex-direction: column; justify-content: flex-end;
   padding: 2rem clamp(1.25rem, 6vw, 6rem) clamp(2rem, 7vh, 5rem);
-  background: linear-gradient(to top, #1d140e 4%, #1d140ecc 32%, #1d140e22 75%), url(capa.jpg) center / cover;
+  background: linear-gradient(to top, #1d140e 4%, #1d140ecc 32%, #1d140e22 75%), url(capa.jpg?v=20261226) center / cover;
 }
 h1 { font-size: clamp(3.25rem, 11vw, 7.5rem); line-height: 1; color: var(--ouro); text-shadow: 0 3px 0 #0b0810; }
 .capa p { margin: .75rem 0 1.75rem; max-width: 34rem; font-size: 1.25rem; text-shadow: 0 1px 3px #0b0810; }
@@ -77,8 +77,9 @@ progress::-moz-progress-bar { background: var(--ouro); }
         <div><dt>E</dt><dd>Falar e interagir</dd></div>
         <div><dt>Tab</dt><dd>Trocar de herói</dd></div>
         <div><dt>I, K, J, M, G</dt><dd>Mochila, habilidades, missões, mapa, grupo</dd></div>
+        <div><dt>L, O</dt><dd>Laços (confiança), ofícios</dd></div>
         <div><dt>F5</dt><dd>Salvar</dd></div>
-        <div><dt>Esc</dt><dd>Pausa</dd></div>
+        <div><dt>Esc</dt><dd>Pausa, ou pular a abertura</dd></div>
       </dl>
     </section>
     <section>
@@ -86,11 +87,13 @@ progress::-moz-progress-bar { background: var(--ouro); }
       <p>Entre pelo portão da cidade e fale com Tito.</p>
       <p>Bichos e slimes só atacam se você mexer com eles. Os acampamentos atacam.</p>
       <p>Se inimigos entrarem na cidade, a guarda luta ao seu lado.</p>
+      <p>Converse, dê presentes e faça missões para ganhar confiança. Com 60, a pessoa aceita viajar com você. Cabem três.</p>
+      <p>Árvores, pedras, moitas e bolhas no rio dão material para as bancadas das cidades.</p>
       <h2 style="margin-top:2rem">Seu progresso</h2>
       <p>O jogo salva neste navegador, neste computador. Limpar os dados do site apaga os registros, e uma janela anônima não os guarda.</p>
     </section>
   </main>
-  <footer>Feito com <a href="https://godotengine.org/license/">Godot Engine</a> (licença MIT). Fontes Alegreya e Marcellus sob a <a href="licenca-fontes.txt">licença OFL</a>.</footer>
+  <footer>Feito com <a href="https://godotengine.org/license/">Godot Engine</a> (licença MIT). Efeitos: Super Pixel Effects Gigapack, de Will Tice / unTied Games (<a href="licenca-efeitos.txt">licença</a>). <a href="creditos-sons.txt">Créditos dos sons</a>. <a href="licenca-fontes.txt">Licença das fontes</a>.</footer>
 </div>
 
 <div id="palco" hidden>
@@ -106,11 +109,29 @@ progress::-moz-progress-bar { background: var(--ouro); }
 <script src="godot.js"></script>
 <script>
 // Os arquivos grandes ficam divididos/comprimidos por causa do limite de tamanho do envio ao GitHub.
+const VERSAO = '20261226';   // mude a cada atualização, para o navegador não misturar versões
 const PARTES = [
   { url: 'godot.wasm.gz', bytes: 9564619 },
   { url: 'mythoria.pck.1', bytes: 9300000 },
   { url: 'mythoria.pck.2', bytes: 9300000 },
-  { url: 'mythoria.pck.3', bytes: 9142516 },
+  { url: 'mythoria.pck.3', bytes: 9300000 },
+  { url: 'mythoria.pck.4', bytes: 9300000 },
+  { url: 'mythoria.pck.5', bytes: 9300000 },
+  { url: 'mythoria.pck.6', bytes: 9300000 },
+  { url: 'mythoria.pck.7', bytes: 9300000 },
+  { url: 'mythoria.pck.8', bytes: 9300000 },
+  { url: 'mythoria.pck.9', bytes: 9300000 },
+  { url: 'mythoria.pck.10', bytes: 9300000 },
+  { url: 'mythoria.pck.11', bytes: 9300000 },
+  { url: 'mythoria.pck.12', bytes: 9300000 },
+  { url: 'mythoria.pck.13', bytes: 9300000 },
+  { url: 'mythoria.pck.14', bytes: 9300000 },
+  { url: 'mythoria.pck.15', bytes: 9300000 },
+  { url: 'mythoria.pck.16', bytes: 9300000 },
+  { url: 'mythoria.pck.17', bytes: 9300000 },
+  { url: 'mythoria.pck.18', bytes: 9300000 },
+  { url: 'mythoria.pck.19', bytes: 9300000 },
+  { url: 'mythoria.pck.20', bytes: 3710656 },
 ];
 const TOTAL = PARTES.reduce((s, p) => s + p.bytes, 0);
 const $ = (id) => document.getElementById(id);
@@ -119,7 +140,7 @@ $('toque').hidden = !matchMedia('(hover: none) and (pointer: coarse)').matches;
 
 let baixado = 0;
 async function baixar({ url }) {
-  const r = await fetch(url);
+  const r = await fetch(url + '?v=' + VERSAO);
   if (!r.ok) throw new Error(`Não foi possível baixar ${url} (erro ${r.status}).`);
   const leitor = r.body.getReader(), pedacos = [];
   for (;;) {
