@@ -19,7 +19,7 @@ h1, h2 { font-family: Marcellus, Georgia, serif; font-weight: 400; margin: 0; te
 .capa {
   min-height: 88svh; display: flex; flex-direction: column; justify-content: flex-end;
   padding: 2rem clamp(1.25rem, 6vw, 6rem) clamp(2rem, 7vh, 5rem);
-  background: linear-gradient(to top, #1d140e 4%, #1d140ecc 32%, #1d140e22 75%), url(capa.jpg?v=20261231b) center / cover;
+  background: linear-gradient(to top, #1d140e 4%, #1d140ecc 32%, #1d140e22 75%), url(capa.jpg?v=20261231c) center / cover;
 }
 h1 { font-size: clamp(3.25rem, 11vw, 7.5rem); line-height: 1; color: var(--ouro); text-shadow: 0 3px 0 #0b0810; }
 .capa p { margin: .75rem 0 1.75rem; max-width: 34rem; font-size: 1.25rem; text-shadow: 0 1px 3px #0b0810; }
@@ -110,7 +110,7 @@ progress::-moz-progress-bar { background: var(--ouro); }
 <script src="godot.js"></script>
 <script>
 // Os arquivos grandes ficam divididos/comprimidos por causa do limite de tamanho do envio ao GitHub.
-const VERSAO = '20261231b';   // mude a cada atualização, para o navegador não misturar versões
+const VERSAO = '20261231c';   // mude a cada atualização, para o navegador não misturar versões
 const PARTES = [
   { url: 'godot.wasm.gz', bytes: 9564619 },
   { url: 'mythoria.pck.1', bytes: 9300000 },
@@ -136,7 +136,7 @@ const PARTES = [
   { url: 'mythoria.pck.21', bytes: 9300000 },
   { url: 'mythoria.pck.22', bytes: 9300000 },
   { url: 'mythoria.pck.23', bytes: 9300000 },
-  { url: 'mythoria.pck.24', bytes: 5450232 },
+  { url: 'mythoria.pck.24', bytes: 5459540 },
 ];
 const TOTAL = PARTES.reduce((s, p) => s + p.bytes, 0);
 const $ = (id) => document.getElementById(id);
